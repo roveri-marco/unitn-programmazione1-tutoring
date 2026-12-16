@@ -1,0 +1,77 @@
+\documentclass{article}
+
+\title{Esercizi Alberi}
+\author{Programmazione 1}
+\date{AA 2026/2027}
+
+\begin{document}
+
+\maketitle
+
+Per tutti gli esercizi assumete alberi binary, senza ripetizioni di valori. Potete usare la seguente struttura dati o crearne una simile.
+\begin{verbatim}
+struct Tree {
+    int value;
+    Node* left;
+    Node* right;
+};
+\end{verbatim}
+
+Gli esercizi sono cumulativi (fateli in ordine).
+
+\section*{Ex1}
+
+\subsection{foglia}
+Scrivere una funzione che aggiunga una foglia al posto di un puntatore. Se esiste già sostituire il valore, altrimenti allocare una nuova foglia.
+\begin{verbatim}
+bool addLeaf(Tree*&, int);
+\end{verbatim}
+Testare nel main il seguente albero:
+\begin{verbatim}
+addLeaf(root, 1);
+addLeaf(root->left, 2);
+addLeaf(root->right, 3);
+addLeaf(root->left->left, 4);
+addLeaf(root->right->left, 6);
+addLeaf(root->right->right, 7);
+\end{verbatim}
+
+\subsection{altezza e conta}
+Scrivere una funzione che calcoli l'altezza dell'albero (profondità massima) e una che conti il numero di nodi.
+\begin{verbatim}
+int height(const Tree*);
+int countNodes(const Tree*);
+\end{verbatim}
+
+\subsection{stampa}
+Scrivere tre funzioni che stampino in:
+\begin{itemize}
+	\item inorder (sottoalbero di sinistra, radice, sottoalbero di destra)
+	\item preorder (radice, sottoalbero di sinistra, sottoalbero di destra)
+	\item postorder (sottoalbero di sinistra, sottoalbero di destra, radice)
+\end{itemize}
+\begin{verbatim}
+void printIn(const Tree*);
+void printPre(const Tree*);
+void printPost(const Tree*);
+\end{verbatim}
+
+\subsection{binario e completo}
+Scrivere due funzioni che controllino se l'albero è:
+\begin{itemize}
+	\item albero completo (tutti i nodi interni hanno due figli, tutte le foglie allo stesso livello)
+	\item albero di ricerca binaria (tutti i nodi del sottoalbero di sinistra hanno valori minori della radice, tutti i nodi del sottoalbero di destra hanno valori maggiori della radice, i sottoalberi figli sono alberi di ricerca binaria)
+\end{itemize} 
+\begin{verbatim}
+bool isBalanced(const Tree*);
+bool isComplete(const Tree*);
+\end{verbatim}
+
+\subsection{array}
+Scrivere due funzioni che costruiscano un albero binario da un array e viceversa. Per ogni elemento $i$ dell'array, gli elementi $2*i+1$ e $2*i+2$ sono i figli (se esistono).
+\begin{verbatim}
+Tree* arrayToTree(const int*, const int);
+Int* treeToArray(const Tree*);
+\end{verbatim}
+
+\end{document}
