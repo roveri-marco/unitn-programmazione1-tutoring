@@ -56,22 +56,24 @@ void printPre(const Tree*);
 void printPost(const Tree*);
 \end{verbatim}
 
-\subsection{binario e completo}
+\subsection{bilanciato, perfetto e ricerca binaria}
 Scrivere due funzioni che controllino se l'albero è:
 \begin{itemize}
-	\item albero completo (tutti i nodi interni hanno due figli, tutte le foglie allo stesso livello)
+	\item albero bilanciato (per tutti i nodi, le altezze dei sottoalberi di sinistra e destra differiscono al massimo di 1, e i sottoalberi sono bilanciati)
+	\item albero perfetto (tutti i nodi interni hanno due figli, tutte le foglie allo stesso livello)
 	\item albero di ricerca binaria (tutti i nodi del sottoalbero di sinistra hanno valori minori della radice, tutti i nodi del sottoalbero di destra hanno valori maggiori della radice, i sottoalberi figli sono alberi di ricerca binaria)
 \end{itemize} 
 \begin{verbatim}
 bool isBalanced(const Tree*);
-bool isComplete(const Tree*);
+bool isPerfect(const Tree*);
+bool isBinarySearch(const Tree*);
 \end{verbatim}
 
 \subsection{array}
 Scrivere due funzioni che costruiscano un albero binario da un array e viceversa. Per ogni elemento $i$ dell'array, gli elementi $2*i+1$ e $2*i+2$ sono i figli (se esistono).
 \begin{verbatim}
 Tree* arrayToTree(const int*, const int);
-Int* treeToArray(const Tree*);
+int* treeToArray(const Tree*);
 \end{verbatim}
 
 \end{document}
